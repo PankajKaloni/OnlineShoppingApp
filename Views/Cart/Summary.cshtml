@@ -1,0 +1,84 @@
+﻿@model List<OnlineShoppingApp.Models.CartItem>
+
+@{
+    var summary = ViewBag.Summary;
+}
+
+<h2>Cart Summary</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">
+        Your cart is empty.
+    </div>
+    <a asp-controller="Product" asp-action="Index" class="btn btn-secondary">
+        Back to Products
+    </a>
+    return;
+}
+
+<table class="table table-bordered align-middle">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Price (₹)</th>
+            <th style="width:180px;">Quantity</th>
+            <th>Total (₹)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Product.Name</td>
+                <td>@item.Product.Price</td>
+
+                <td>
+                    <form asp-controller="Cart"
+                          asp-action="Decrease"
+                          method="post"
+                          class="d-inline">
+                        <input type="hidden" name="productId" value="@item.Product.Id" />
+                        <button class="btn btn-sm btn-danger">−</button>
+                    </form>
+
+                    <span class="mx-2 fw-bold">
+                        @item.Quantity
+                    </span>
+
+                    <form asp-controller="Cart"
+                          asp-action="Increase"
+                          method="post"
+                          class="d-inline">
+                        <input type="hidden" name="productId" value="@item.Product.Id" />
+                        <button class="btn btn-sm btn-success">+</button>
+                    </form>
+                </td>
+
+                <td>
+                    @(item.Product.Price * item.Quantity)
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<hr />
+
+<h4>Bill Summary</h4>
+
+<p><strong>Subtotal:</strong> ₹@summary.SubTotal</p>
+<p><strong>Discount:</strong> ₹@summary.Discount</p>
+<p><strong>Final Amount:</strong> ₹@summary.FinalAmount</p>
+
+<a asp-controller="Product"
+   asp-action="Index"
+   class="btn btn-primary">
+    Continue Shopping
+</a>
+
+<a asp-controller="Order"
+   asp-action="PlaceOrder"
+   class="btn btn-success ms-2">
+    Place Order
+</a>

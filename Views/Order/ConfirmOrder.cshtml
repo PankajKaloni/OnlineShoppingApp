@@ -1,0 +1,44 @@
+﻿@model OnlineShoppingApp.Models.PurchaseSummary
+
+@{
+    ViewData["Title"] = "Confirm Order";
+}
+
+<h2>Confirm Order</h2>
+
+<hr />
+
+<div class="mb-3">
+    <strong>Contact Number:</strong>
+    @Context.Session.GetString("Phone")
+</div>
+
+<div class="mb-3">
+    <strong>Delivery Address:</strong><br />
+    @Context.Session.GetString("Address")
+</div>
+
+<hr />
+
+<h4>Payment Summary</h4>
+
+<table class="table table-bordered w-50">
+    <tr>
+        <th>Subtotal</th>
+        <td>₹@Model.SubTotal</td>
+    </tr>
+    <tr>
+        <th>Discount</th>
+        <td>₹@Model.Discount</td>
+    </tr>
+    <tr>
+        <th><strong>Total Payable</strong></th>
+        <td><strong>₹@Model.FinalAmount</strong></td>
+    </tr>
+</table>
+
+<form method="post" asp-action="MakePayment">
+    <button type="submit" class="btn btn-success">
+        Make Payment
+    </button>
+</form>

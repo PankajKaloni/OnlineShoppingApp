@@ -1,0 +1,50 @@
+﻿@model IEnumerable<OnlineShoppingApp.Models.Product>
+@using OnlineShoppingApp.Helpers
+
+@{
+    var cart = Context.Session.GetObject<List<CartItem>>("cart") ?? new();
+}
+
+<h2>Product List</h2>
+
+<a asp-controller="Cart" asp-action="Summary" class="btn btn-primary mb-3">
+    Go to Cart
+</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Price (₹)</th>
+            <th>Quantity</th>
+            <th>Add</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model)
+        {
+            var qty = cart
+            .Where(c => c.Product.Id == product.Id)
+            .Sum(c => c.Quantity);
+
+            <tr>
+                <td>@product.Name</td>
+                <td>@product.Price</td>
+
+                <!-- DISPLAY ONLY -->
+                <td>@qty</td>
+
+                <td>
+                    <form asp-controller="Cart"
+                          asp-action="Add"
+                          method="post">
+                        <input type="hidden" name="id" value="@product.Id" />
+                        <button type="submit" class="btn btn-success">
+                            Add
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
